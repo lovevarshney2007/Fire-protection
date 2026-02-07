@@ -1,0 +1,101 @@
+@import "tailwindcss";
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a; 
+}
+::-webkit-scrollbar-thumb {
+  background: #334155; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569; 
+}
+
+/* Drone Scanner Animation */
+@keyframes scan {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(239, 68, 68, 0.8);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  animation: scan 3s linear infinite;
+  z-index: 20;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark-glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+:root {
+  /* LIGHT MODE COLORS (Default) */
+  --bg-primary: #020617;      /* White */
+  --bg-secondary: #0f172a;    /* Slate-100 */
+  --text-primary: #0f172a;    /* Slate-900 */
+  --text-secondary: #64748b;  /* Slate-500 */
+  --border-color: #e2e8f0;    /* Slate-200 */
+  --card-bg: #ffffff;
+}
+
+/* DARK MODE OVERRIDES */
+.dark {
+  --bg-primary: #020617;      /* Slate-950 */
+  --bg-secondary: #0f172a;    /* Slate-900 */
+  --text-primary: #ffffff;    /* White */
+  --text-secondary: #94a3b8;  /* Slate-400 */
+  --border-color: #1e293b;    /* Slate-800 */
+  --card-bg: #0f172a;         /* Slate-900 */
+}
+
+/* GLOBAL TRANSITION */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* 👇 THIS IS THE MISSING LINK */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Global Styles */
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+  }
+}
+.go3958317564 { /* This targets the toast container */
+  font-family: 'Courier New', Courier, monospace !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+/* Toast Body */
+div[role="status"] {
+  background: rgba(15, 23, 42, 0.9) !important; /* Dark Slate */
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 12px !important;
+}
+
+/* Success Icon Color */
+div[role="status"] svg {
+  filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.5));
+}
